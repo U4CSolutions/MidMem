@@ -27,6 +27,13 @@ agreement**, never by asking a model "is this right?"
   entry; the digest entry stays as the index. Without it a six-paper report yields one short summary
   and about one claim, and a paper can be absent from the store by name (2026-10-05: MemAgent, at a
   grounding score of 0.864).
+- **Each paper section's heading must be the paper's title.** A section entry opens with its heading
+  text, so a heading that leads with a status label ("New this week: X", "Supporting research: Y")
+  yields an entry that carries the label and not the paper name, and a query by title misses it
+  (2026-12-01: "Route to Remember" did not return its own entry).
+  Before the ingest, replace such headings in the staged copy with the title verified at the cited
+  source, move the label to a line under the heading, and keep the file as received beside it. If a
+  first pass already ran, re-ingest the corrected copy: the sections supersede by citation.
 - **After the ingest, search the store for the named entities and key numbers the source carries**
   (`midmem claims "<name>"`, a `query`): the grounding score measures the summary against the
   source, not what the summary left out.
